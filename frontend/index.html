@@ -1,1 +1,53 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>World of Legends</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="./config.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#f5ead0;font-family:Tahoma,Arial,sans-serif}
+main{max-width:680px;margin:auto;padding:20px}.hero{padding:24px;border:1px solid #806b3e;border-radius:18px;background:linear-gradient(135deg,#263744,#111820)}
+h1{margin:0 0 8px;color:#e7c77b}.muted{color:#b6b1a5}.panel{margin-top:16px;padding:18px;border:1px solid #39444b;border-radius:14px;background:#19232c}
+select,button{width:100%;padding:14px;border-radius:10px;border:1px solid #8e7441;background:#202d36;color:#fff;font-size:16px;margin-top:10px}
+button{background:#876a2d;font-weight:bold}button:disabled{opacity:.5}.country{padding:10px;border-bottom:1px solid #34414a}.error{color:#ff9b9b}
+</style></head>
+<body><main>
+<section class="hero"><h1>🌍 WORLD OF LEGENDS</h1><div>فرمانروایی تو، سرنوشت امپراتوری تو</div><p class="muted" id="status">در حال اتصال...</p></section>
+<section class="panel"><h3>انتخاب کشور</h3><p class="muted">هر بازیکن فقط می‌تواند یک کشور انتخاب کند و هر کشور فقط یک فرمانروا دارد.</p>
+<select id="countries"><option value="">در حال دریافت کشورها...</option></select>
+<button id="choose">انتخاب این کشور</button><div id="message" class="muted"></div></section>
+<section class="panel"><h3>پروفایل فرمانروا</h3><div id="profile" class="muted">برای مشاهده پروفایل، بازی را از داخل تلگرام باز کن.</div></section>
+</main>
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const api = window.WORLD_EMPIRE_API;
+const headers = () => ({'Content-Type':'application/json','X-Telegram-Init-Data':tg?.initData || ''});
+const msg = (t, bad=false) => { const el=document.getElementById('message'); el.textContent=t; el.className=bad?'error':''; };
+async function request(path, options={}) {
+  const r=await fetch(api+path,{...options,headers:{...headers(),...(options.headers||{})}});
+  const data=await r.json().catch(()=>({detail:'پاسخ سرور قابل خواندن نیست'}));
+  if(!r.ok) throw new Error(data.detail || ('HTTP '+r.status));
+  return data;
+}
+async function load() {
+ try {
+  if(!tg?.initData) { document.getElementById('status').textContent='برای ورود امن، Mini App را از داخل تلگرام باز کن.'; return; }
+  const [countries, me]=await Promise.all([request('/api/countries'),request('/api/me')]);
+  document.getElementById('status').textContent='اتصال به سرور برقرار شد';
+  const select=document.getElementById('countries'); select.innerHTML='<option value="">کشور را انتخاب کن...</option>';
+  countries.forEach(c=>{const o=document.createElement('option');o.value=c.code;o.textContent=`${c.flag} ${c.name_fa} — ${c.name_en}${c.selectable?'':' (انتخاب شده)'}`;o.disabled=!c.selectable;select.appendChild(o);});
+  if(me.country) {
+    document.getElementById('profile').textContent=`${me.country.flag} ${me.country.name_fa} | خزانه: ${me.country.treasury.toLocaleString('en-US')}`;
+    document.getElementById('choose').disabled=true;
+  } else document.getElementById('profile').textContent=`فرمانروا: ${me.first_name || 'بازیکن'} — هنوز کشوری انتخاب نکرده‌ای.`;
+ } catch(e) { document.getElementById('status').textContent='خطا در اتصال'; msg(e.message,true); }
+}
+document.getElementById('choose').addEventListener('click',async()=>{
+ const code=document.getElementById('countries').value;if(!code){msg('اول یک کشور انتخاب کن.',true);return;}
+ try { await request('/api/countries/select',{method:'POST',body:JSON.stringify({country_code:code})});msg('کشور با موفقیت انتخاب شد.');await load(); }
+ catch(e){msg(e.message,true);}
+});
+load();
+</script></body></html>
