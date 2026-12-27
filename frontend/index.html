@@ -369,7 +369,43 @@ body.light .office-subsection{background:linear-gradient(145deg,#fff,#e5ebf0);bo
 body.light .office-subsection b{color:#77521c}body.light .office-subsection small{color:#536171}
 @media(max-width:380px){.office-hero{grid-template-columns:88px minmax(0,1fr);gap:9px;padding:10px}.office-flag{width:88px;height:66px}.office-country h2{font-size:14px}.office-metric{padding:8px 3px}.office-metric strong{font-size:12px}.office-subsection{min-height:94px;padding:9px 4px}.office-subsection b{font-size:10px}.office-resource-item img{width:24px;height:24px}}
 
-</style></head>
+</style>
+<style id="wol-office-visual-upgrade-v20261227e">
+/* Balanced profile portrait: fully inside the header's upper/lower rails. */
+.topbar{height:84px!important;min-height:84px!important;padding-top:7px!important;padding-bottom:7px!important;padding-left:78px!important;overflow:visible!important;align-items:center!important}
+.profile-shortcut{top:9px!important;left:7px!important;width:62px!important;height:66px!important;position:absolute!important;display:block!important;overflow:visible!important}
+.profile-shortcut-image{position:absolute!important;left:0!important;top:0!important;width:60px!important;height:60px!important;border-radius:9px!important;overflow:hidden!important}
+.profile-shortcut .level-insignia{left:5px!important;bottom:-5px!important}
+@media(max-width:390px){.topbar{height:84px!important;min-height:84px!important;padding-left:72px!important}.profile-shortcut{top:9px!important;left:5px!important;width:59px!important;height:65px!important}.profile-shortcut-image{width:57px!important;height:57px!important}}
+/* Country landmark photograph sits behind the unified presidential-office panel. */
+.office-hero{position:relative!important;isolation:isolate!important;display:block!important;overflow:hidden!important;background:linear-gradient(145deg,#17232d,#0d141b)!important;padding:13px!important}
+.office-hero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(90deg,rgba(7,13,20,.88),rgba(7,13,20,.70)),var(--office-landmark,linear-gradient(145deg,#26394a,#101820));background-size:cover;background-position:center;opacity:1}
+.office-hero-main,.office-overview{position:relative;z-index:1}
+.office-hero-main{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;gap:14px!important;align-items:center!important;min-height:112px!important;padding:5px 3px 9px!important}
+.office-flag{width:104px!important;height:82px!important;justify-self:center!important;align-self:center!important;margin:0!important}
+.office-country h2{font-size:23px!important;line-height:1.35!important;font-weight:900!important;margin:5px 0 2px!important;color:#ffe0a0!important;text-shadow:0 2px 6px #000!important}
+.office-country p{font-size:13px!important;line-height:1.5!important;font-weight:700!important;margin:0 0 8px!important;color:#f0f3f6!important;text-shadow:0 2px 5px #000!important;direction:ltr!important;text-align:right!important}
+.office-kicker{font-size:10px!important}
+.office-overview{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin:7px 0 0!important;padding-top:12px!important;border-top:1px solid #d4b16b88!important}
+.office-hero .office-metric{padding:8px 5px!important;min-width:0!important;text-align:center!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.office-hero .office-metric+.office-metric{border-right:1px solid #d4b16b66!important}
+.office-hero .office-metric .metric-icon{display:block!important;width:43px!important;height:43px!important;object-fit:contain!important;margin:0 auto 5px!important;font-size:0!important;filter:drop-shadow(0 3px 5px #000b)!important}
+.office-hero .office-metric small{display:block!important;font-size:11px!important;white-space:nowrap!important;color:#f2dfbd!important}
+.office-hero .office-metric strong{display:block!important;font-size:20px!important;line-height:1.35!important;margin-top:5px!important;font-weight:900!important;white-space:nowrap!important;color:#ffe0a0!important;text-shadow:0 2px 5px #000!important}
+.office-hero .office-metric.income strong{color:#8de4ae!important}.office-hero .office-metric.approval strong{color:#8bd8ff!important}
+.office-subsections{gap:9px!important}
+.office-subsection{background-image:linear-gradient(145deg,rgba(18,28,38,.78),rgba(7,13,20,.88)),var(--office-landmark,linear-gradient(145deg,#263746,#0b141d))!important;background-size:cover!important;background-position:center!important;min-height:158px!important;padding:8px 5px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;background:linear-gradient(150deg,#263746dd,#0b141ddd 88%)!important;backdrop-filter:blur(5px)!important}
+.office-subsection .office-sticker{width:100%!important;height:91px!important;object-fit:contain!important;display:block!important;margin:0 auto 2px!important;filter:drop-shadow(0 4px 6px #000b)!important}
+.office-subsection b{font-size:12px!important;color:#ffe0a0!important}
+.office-subsection small{font-size:8px!important;line-height:1.45!important}
+.office-subsection .office-open{margin-top:auto!important;padding-top:4px!important}
+body.light .office-hero:before{background-image:linear-gradient(90deg,rgba(18,27,36,.72),rgba(18,27,36,.56)),var(--office-landmark,linear-gradient(145deg,#e7edf2,#cbd6e0))}
+body.light .office-country h2,body.light .office-country p{color:#fff0cf!important}
+body.light .office-hero .office-metric small{color:#fff0cf!important}
+@media(max-width:390px){.office-hero{padding:10px!important}.office-hero-main{grid-template-columns:88px minmax(0,1fr)!important;gap:9px!important;min-height:100px!important}.office-flag{width:86px!important;height:68px!important}.office-country h2{font-size:20px!important}.office-country p{font-size:11px!important}.office-hero .office-metric .metric-icon{width:36px!important;height:36px!important}.office-hero .office-metric strong{font-size:16px!important}.office-hero .office-metric small{font-size:9px!important}.office-subsection{min-height:142px!important}.office-subsection .office-sticker{height:77px!important}}
+</style>
+
+</head>
 <body><div id="app">
 <header class="topbar"><div class="crest header-country-flag" id="crest" aria-label="پرچم کشور"><span class="wol-flag-placeholder">WORLD OF<br>LEGENDS</span></div><div class="header-resources" aria-label="منابع کشور"><div class="head-resource" title="طلا"><img src="./assets/resources/gold.png?v=20261227d" alt=""><b id="head-gold">۰</b><small>طلا</small></div><div class="head-resource" title="نفت"><img src="./assets/resources/oil.png?v=20261227d" alt=""><b id="head-oil">۰</b><small>نفت</small></div><div class="head-resource" title="گاز"><img src="./assets/resources/gas.png?v=20261227d" alt=""><b id="head-gas">۰</b><small>گاز</small></div><div class="head-resource" title="اورانیوم"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b id="head-uranium">۰</b><small>اورانیوم</small></div><div class="head-resource" title="فولاد"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b id="head-steel">۰</b><small>فولاد</small></div></div><button class="profile-shortcut" id="open-profile" aria-label="پروفایل"><span class="profile-shortcut-image" id="top-avatar">👤</span><small class="level-insignia"><span>LV</span><b id="top-level">۱</b></small></button></header>
 <div class="profile-powerbar" aria-label="قدرت کل کشور" aria-live="polite"><span class="power-frame"><strong id="top-total-power">۰</strong><span class="power-cross">⚔</span></span></div>
@@ -489,23 +525,23 @@ function renderHome(c){
   const presidentName=$('president-name');if(presidentName)presidentName.textContent='';const topSub=$('top-sub');if(topSub)topSub.textContent=`${c.name_fa} · ${c.capital}`;$('top-total-power').textContent=fmt(totalCountryPower(c));
   const income=Number(c.daily_income??125000),population=Number(c.population??25000000),approval=Number(c.public_approval??70);
   $('home-content').innerHTML=`
-  <div id="office-dashboard">
+  <div id="office-dashboard" style="--office-landmark:${({JP:'url(./assets/office/landmark-jp.webp?v=20261227e)',DE:'url(./assets/office/landmark-de.webp?v=20261227e)',FR:'url(./assets/office/landmark-fr.webp?v=20261227e)'}[c.code]||'none')}">
   <div class="metal office-hero">
     <div class="office-hero-main">
       <div class="office-flag"><img src="./assets/flags/${c.code}.svg?v=20261227d" alt="پرچم ${c.name_fa}" onerror="this.style.display='none'"></div>
       <div class="office-country"><div class="office-kicker">دفتر ریاست‌جمهوری · گزارش ملی</div><h2>${c.name_fa}</h2><p>${c.name_en} · پایتخت: ${c.capital}</p><span class="office-status">● دولت مستقر و فعال</span></div>
     </div>
     <div class="office-overview" aria-label="وضعیت کشور">
-      <div class="office-metric income"><div class="metric-icon">↗</div><small>درآمد روزانه</small><strong>${fmt(income)}</strong></div>
-      <div class="office-metric"><div class="metric-icon">♟</div><small>جمعیت کشور</small><strong>${fmt(population)}</strong></div>
-      <div class="office-metric approval"><div class="metric-icon">✦</div><small>رضایت مردم</small><strong>${fmt(approval)}٪</strong></div>
+      <div class="office-metric income"><img class="metric-icon" src="./assets/office/income.webp?v=20261227e" alt="نماد درآمد روزانه"><small>درآمد روزانه</small><strong>${fmt(income)}</strong></div>
+      <div class="office-metric"><img class="metric-icon" src="./assets/office/population.webp?v=20261227e" alt="نماد جمعیت کشور"><small>جمعیت کشور</small><strong>${fmt(population)}</strong></div>
+      <div class="office-metric approval"><img class="metric-icon" src="./assets/office/approval.webp?v=20261227e" alt="نماد رضایت مردم"><small>رضایت مردم</small><strong>${fmt(approval)}٪</strong></div>
     </div>
   </div>
   <div class="section-title">بخش‌های مدیریتی دفتر</div>
   <div class="office-subsections">
-    <button type="button" class="office-subsection" data-office-section="economy"><img class="office-sticker" src="./assets/office/economy.png?v=20261227d" alt="نماد مدیریت اقتصادی"><b>اقتصادی</b><small>خزانه، درآمد، منابع و تجارت</small><span class="office-open">ورود به مدیریت ←</span></button>
-    <button type="button" class="office-subsection" data-office-section="politics"><img class="office-sticker" src="./assets/office/politics.png?v=20261227d" alt="نماد مدیریت سیاسی"><b>سیاسی</b><small>دولت، قوانین و رضایت عمومی</small><span class="office-open">ورود به مدیریت ←</span></button>
-    <button type="button" class="office-subsection" data-office-section="military"><img class="office-sticker" src="./assets/office/military.png?v=20261227d" alt="نماد مدیریت نظامی"><b>نظامی</b><small>قدرت دفاعی و آمادگی نیروها</small><span class="office-open">ورود به مدیریت ←</span></button>
+    <button type="button" class="office-subsection" data-office-section="economy"><img class="office-sticker" src="./assets/office/economy-sticker.webp?v=20261227e" alt="نماد مدیریت اقتصادی"><b>اقتصادی</b><small>خزانه، درآمد، منابع و تجارت</small><span class="office-open">ورود به مدیریت ←</span></button>
+    <button type="button" class="office-subsection" data-office-section="politics"><img class="office-sticker" src="./assets/office/politics-sticker.webp?v=20261227e" alt="نماد مدیریت سیاسی"><b>سیاسی</b><small>دولت، قوانین و رضایت عمومی</small><span class="office-open">ورود به مدیریت ←</span></button>
+    <button type="button" class="office-subsection" data-office-section="military"><img class="office-sticker" src="./assets/office/military-sticker.webp?v=20261227e" alt="نماد مدیریت نظامی"><b>نظامی</b><small>قدرت دفاعی و آمادگی نیروها</small><span class="office-open">ورود به مدیریت ←</span></button>
   </div>
   <div class="section-title">ذخایر منابع کشور</div>
   <div class="metal office-resource-list">
