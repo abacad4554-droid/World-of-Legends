@@ -136,6 +136,30 @@ body.light .office-back{background:linear-gradient(145deg,#fff4d8,#e1e8ef);color
 body.light .office-detail-title h2,body.light .office-detail-card strong,body.light .office-tool b{color:#76521f}
 @media(max-width:390px){main{inset:156px 0 104px!important}.topbar{height:96px!important;padding-left:70px!important}.profile-shortcut{top:10px!important;left:3px!important;width:63px!important;height:76px!important}.profile-shortcut-image{width:58px!important;height:58px!important}.profile-powerbar{height:60px!important}.profile-powerbar .power-frame{width:128px!important;height:56px!important}.topbar .head-resource img{width:27px!important;height:27px!important}}
 
+
+/* World of Legends — presidential office refinement v20261227d */
+.topbar{height:82px!important;align-items:center!important;padding-top:6px!important;padding-bottom:6px!important;overflow:visible!important}
+.profile-shortcut{left:7px!important;top:6px!important;width:64px!important;height:70px!important;display:block!important;overflow:visible!important}
+.profile-shortcut-image{left:0!important;top:0!important;width:60px!important;height:60px!important;border-radius:9px!important}
+.profile-shortcut .level-insignia{left:5px!important;bottom:0!important;height:19px!important;min-width:42px!important}
+.profile-powerbar{height:32px!important}
+.office-hero{display:block!important;padding:12px!important;overflow:hidden!important;margin-bottom:15px!important}
+.office-hero-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center;min-width:0}
+.office-hero .office-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:13px 0 0;padding-top:10px;border-top:1px solid #b9985c66}
+.office-hero .office-metric{padding:7px 4px;min-width:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.office-hero .office-metric+.office-metric{border-right:1px solid #b9985c55!important}
+.office-hero .office-metric .metric-icon{font-size:17px;line-height:20px;margin-bottom:3px}
+.office-hero .office-metric small{font-size:9px;white-space:nowrap}
+.office-hero .office-metric strong{font-size:13px;margin-top:4px}
+.office-subsection{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:145px!important;padding:8px 6px!important}
+.office-subsection .office-sticker{display:block;width:100%;height:76px;object-fit:contain;filter:drop-shadow(0 3px 5px #0009);margin:0 auto 2px}
+.office-subsection b{font-size:11px!important}
+.office-subsection small{font-size:8px!important;line-height:1.45!important}
+.office-subsection .office-open{font-size:8px;color:#d8b875;margin-top:auto;padding-top:3px}
+body.light .office-hero .office-overview{border-top-color:#a9895266}
+body.light .office-hero .office-metric+.office-metric{border-right-color:#a9895266!important}
+@media(max-width:390px){.topbar{height:78px!important}.profile-shortcut{top:5px!important;width:58px!important;height:66px!important}.profile-shortcut-image{width:55px!important;height:56px!important}.profile-shortcut .level-insignia{left:4px!important;bottom:0!important}.office-hero{padding:10px!important}.office-hero-main{grid-template-columns:88px minmax(0,1fr);gap:9px}.office-flag{width:88px!important;height:66px!important}.office-country h2{font-size:14px!important}.office-country p{font-size:9px!important}.office-hero .office-metric{padding:6px 2px}.office-hero .office-metric strong{font-size:11px}.office-hero .office-metric small{font-size:8px}.office-subsection{min-height:132px!important;padding:7px 4px!important}.office-subsection .office-sticker{height:66px}}
+
 </style><link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet"><style>
 
 .world-map-frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#020711;direction:ltr}
@@ -347,7 +371,7 @@ body.light .office-subsection b{color:#77521c}body.light .office-subsection smal
 
 </style></head>
 <body><div id="app">
-<header class="topbar"><div class="crest header-country-flag" id="crest" aria-label="پرچم کشور"><span class="wol-flag-placeholder">WORLD OF<br>LEGENDS</span></div><div class="header-resources" aria-label="منابع کشور"><div class="head-resource" title="طلا"><img src="./assets/resources/gold.png?v=20261227c" alt=""><b id="head-gold">۰</b><small>طلا</small></div><div class="head-resource" title="نفت"><img src="./assets/resources/oil.png?v=20261227c" alt=""><b id="head-oil">۰</b><small>نفت</small></div><div class="head-resource" title="گاز"><img src="./assets/resources/gas.png?v=20261227c" alt=""><b id="head-gas">۰</b><small>گاز</small></div><div class="head-resource" title="اورانیوم"><img src="./assets/resources/uranium.png?v=20261227c" alt=""><b id="head-uranium">۰</b><small>اورانیوم</small></div><div class="head-resource" title="فولاد"><img src="./assets/resources/steel.png?v=20261227c" alt=""><b id="head-steel">۰</b><small>فولاد</small></div></div><button class="profile-shortcut" id="open-profile" aria-label="پروفایل"><span class="profile-shortcut-image" id="top-avatar">👤</span><small class="level-insignia"><span>LV</span><b id="top-level">۱</b></small></button></header>
+<header class="topbar"><div class="crest header-country-flag" id="crest" aria-label="پرچم کشور"><span class="wol-flag-placeholder">WORLD OF<br>LEGENDS</span></div><div class="header-resources" aria-label="منابع کشور"><div class="head-resource" title="طلا"><img src="./assets/resources/gold.png?v=20261227d" alt=""><b id="head-gold">۰</b><small>طلا</small></div><div class="head-resource" title="نفت"><img src="./assets/resources/oil.png?v=20261227d" alt=""><b id="head-oil">۰</b><small>نفت</small></div><div class="head-resource" title="گاز"><img src="./assets/resources/gas.png?v=20261227d" alt=""><b id="head-gas">۰</b><small>گاز</small></div><div class="head-resource" title="اورانیوم"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b id="head-uranium">۰</b><small>اورانیوم</small></div><div class="head-resource" title="فولاد"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b id="head-steel">۰</b><small>فولاد</small></div></div><button class="profile-shortcut" id="open-profile" aria-label="پروفایل"><span class="profile-shortcut-image" id="top-avatar">👤</span><small class="level-insignia"><span>LV</span><b id="top-level">۱</b></small></button></header>
 <div class="profile-powerbar" aria-label="قدرت کل کشور" aria-live="polite"><span class="power-frame"><strong id="top-total-power">۰</strong><span class="power-cross">⚔</span></span></div>
 <main><div class="pages" id="pages">
 <section class="page" data-page="0">
@@ -467,28 +491,29 @@ function renderHome(c){
   $('home-content').innerHTML=`
   <div id="office-dashboard">
   <div class="metal office-hero">
-    <div class="office-flag"><img src="./assets/flags/${c.code}.svg?v=20261227c" alt="پرچم ${c.name_fa}" onerror="this.style.display='none'"></div>
-    <div class="office-country"><div class="office-kicker">دفتر ریاست‌جمهوری · گزارش ملی</div><h2>${c.name_fa}</h2><p>${c.name_en} · پایتخت: ${c.capital}</p><span class="office-status">● دولت مستقر و فعال</span></div>
-  </div>
-  <div class="section-title">وضعیت کشور</div>
-  <div class="office-overview">
-    <div class="metal office-metric income"><div class="metric-icon">↗</div><small>درآمد روزانه</small><strong>${fmt(income)}</strong></div>
-    <div class="metal office-metric"><div class="metric-icon">♟</div><small>جمعیت کشور</small><strong>${fmt(population)}</strong></div>
-    <div class="metal office-metric approval"><div class="metric-icon">✦</div><small>رضایت مردم</small><strong>${fmt(approval)}٪</strong></div>
+    <div class="office-hero-main">
+      <div class="office-flag"><img src="./assets/flags/${c.code}.svg?v=20261227d" alt="پرچم ${c.name_fa}" onerror="this.style.display='none'"></div>
+      <div class="office-country"><div class="office-kicker">دفتر ریاست‌جمهوری · گزارش ملی</div><h2>${c.name_fa}</h2><p>${c.name_en} · پایتخت: ${c.capital}</p><span class="office-status">● دولت مستقر و فعال</span></div>
+    </div>
+    <div class="office-overview" aria-label="وضعیت کشور">
+      <div class="office-metric income"><div class="metric-icon">↗</div><small>درآمد روزانه</small><strong>${fmt(income)}</strong></div>
+      <div class="office-metric"><div class="metric-icon">♟</div><small>جمعیت کشور</small><strong>${fmt(population)}</strong></div>
+      <div class="office-metric approval"><div class="metric-icon">✦</div><small>رضایت مردم</small><strong>${fmt(approval)}٪</strong></div>
+    </div>
   </div>
   <div class="section-title">بخش‌های مدیریتی دفتر</div>
   <div class="office-subsections">
-    <button type="button" class="office-subsection" data-office-section="economy"><span class="sub-icon">▤</span><b>اقتصادی</b><small>خزانه، درآمد، منابع و تجارت</small><span class="office-open">ورود به مدیریت ←</span></button>
-    <button type="button" class="office-subsection" data-office-section="politics"><span class="sub-icon">⚖</span><b>سیاسی</b><small>دولت، قوانین و رضایت عمومی</small><span class="office-open">ورود به مدیریت ←</span></button>
-    <button type="button" class="office-subsection" data-office-section="military"><span class="sub-icon">♜</span><b>نظامی</b><small>قدرت دفاعی و آمادگی نیروها</small><span class="office-open">ورود به مدیریت ←</span></button>
+    <button type="button" class="office-subsection" data-office-section="economy"><img class="office-sticker" src="./assets/office/economy.png?v=20261227d" alt="نماد مدیریت اقتصادی"><b>اقتصادی</b><small>خزانه، درآمد، منابع و تجارت</small><span class="office-open">ورود به مدیریت ←</span></button>
+    <button type="button" class="office-subsection" data-office-section="politics"><img class="office-sticker" src="./assets/office/politics.png?v=20261227d" alt="نماد مدیریت سیاسی"><b>سیاسی</b><small>دولت، قوانین و رضایت عمومی</small><span class="office-open">ورود به مدیریت ←</span></button>
+    <button type="button" class="office-subsection" data-office-section="military"><img class="office-sticker" src="./assets/office/military.png?v=20261227d" alt="نماد مدیریت نظامی"><b>نظامی</b><small>قدرت دفاعی و آمادگی نیروها</small><span class="office-open">ورود به مدیریت ←</span></button>
   </div>
   <div class="section-title">ذخایر منابع کشور</div>
   <div class="metal office-resource-list">
-    <div class="office-resource-item"><img src="./assets/resources/gold.png?v=20261227c" alt=""><b>${fmt(c.gold)}</b><small>طلا</small></div>
-    <div class="office-resource-item"><img src="./assets/resources/oil.png?v=20261227c" alt=""><b>${fmt(c.oil)}</b><small>نفت</small></div>
-    <div class="office-resource-item"><img src="./assets/resources/gas.png?v=20261227c" alt=""><b>${fmt(c.gas)}</b><small>گاز</small></div>
-    <div class="office-resource-item"><img src="./assets/resources/uranium.png?v=20261227c" alt=""><b>${fmt(c.uranium)}</b><small>اورانیوم</small></div>
-    <div class="office-resource-item"><img src="./assets/resources/steel.png?v=20261227c" alt=""><b>${fmt(c.steel)}</b><small>فولاد</small></div>
+    <div class="office-resource-item"><img src="./assets/resources/gold.png?v=20261227d" alt=""><b>${fmt(c.gold)}</b><small>طلا</small></div>
+    <div class="office-resource-item"><img src="./assets/resources/oil.png?v=20261227d" alt=""><b>${fmt(c.oil)}</b><small>نفت</small></div>
+    <div class="office-resource-item"><img src="./assets/resources/gas.png?v=20261227d" alt=""><b>${fmt(c.gas)}</b><small>گاز</small></div>
+    <div class="office-resource-item"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b>${fmt(c.uranium)}</b><small>اورانیوم</small></div>
+    <div class="office-resource-item"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b>${fmt(c.steel)}</b><small>فولاد</small></div>
   </div>
   <div class="section-title">دارایی و توان کشور</div>
   <div class="stats">${stat('دارایی خزانه ملی',c.treasury,'wallet','بودجه و ذخایر مالی')}${stat('قدرت نظامی',c.military_power,'shield','توان دفاعی کشور')}${stat('قدرت کل کشور',totalCountryPower(c),'shield','نیروی نظامی + قدرت سازه‌ها')}</div>
