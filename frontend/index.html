@@ -1151,7 +1151,8 @@ restoreAdmin();restoreNavArt();load();
 
 
 
-</body></html>
+
+
 
 <style id="wol-country-entry-compact-v1">
 /* Compact the first country-selection launcher, not the country cards in the list. */
@@ -1284,3 +1285,71 @@ main{bottom:108px!important}
   .nav button.active img.nav-art-img{width:66px!important;height:66px!important;max-width:66px!important;max-height:66px!important}
 }
 </style>
+
+
+<style id="wol-royal-nav-active-grow-v3">
+/* Unified royal-gold navigation for all five sections. The active item rises and grows; inactive items retain their size. */
+.nav{
+  height:108px!important;min-height:108px!important;
+  padding:5px 4px max(7px,env(safe-area-inset-bottom))!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:end!important;gap:2px!important;overflow:visible!important;
+  background:linear-gradient(180deg,#202832 0%,#111821 55%,#080d13 100%)!important;
+  border-top:2px solid #c49a50!important;
+  box-shadow:0 -8px 22px #000d,inset 0 1px 0 #ffe6a066!important;
+  isolation:isolate!important;
+}
+main{bottom:108px!important}
+.nav button{
+  position:relative!important;z-index:1!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:94px!important;min-height:94px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-end!important;gap:1px!important;padding:0 1px 5px!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;color:#e7d2a0!important;
+  background:transparent!important;box-shadow:none!important;text-shadow:0 2px 4px #000!important;transform:none!important;
+  transition:transform .2s ease,height .2s ease,color .2s ease,filter .2s ease!important;
+}
+.nav button:before{
+  content:""!important;position:absolute!important;z-index:-1!important;left:4%!important;right:4%!important;bottom:1px!important;height:41px!important;
+  clip-path:polygon(12% 0,88% 0,100% 76%,88% 100%,12% 100%,0 76%)!important;
+  background:linear-gradient(180deg,#574322 0%,#292117 55%,#111317 100%)!important;border:1px solid #b98c43!important;
+  box-shadow:inset 0 1px 0 #ffedb477,0 3px 8px #000c!important;opacity:.92!important;transition:all .2s ease!important;
+}
+.nav button img.nav-art-img{
+  display:block!important;position:relative!important;z-index:1!important;width:60px!important;height:60px!important;max-width:60px!important;max-height:60px!important;
+  margin:0 auto -1px!important;padding:0!important;object-fit:contain!important;object-position:center bottom!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+  filter:drop-shadow(0 3px 4px #000d) drop-shadow(0 0 4px #d8a94e88)!important;
+  transition:width .2s ease,height .2s ease,filter .2s ease,transform .2s ease!important;
+}
+.nav button svg.nav-symbol{position:relative!important;z-index:1!important;width:56px!important;height:56px!important;filter:drop-shadow(0 2px 4px #000d)!important}
+.nav button span{position:relative!important;z-index:2!important;display:block!important;width:100%!important;padding:2px 0 1px!important;
+  color:inherit!important;text-align:center!important;white-space:nowrap!important;font-size:9px!important;line-height:1.25!important;font-weight:800!important}
+/* This applies equally to clan, communications, rule, command, and world map. */
+.nav button.active{
+  height:104px!important;min-height:104px!important;color:#fff0bd!important;transform:translateY(-9px) scale(1.045)!important;
+  transform-origin:center bottom!important;filter:drop-shadow(0 0 5px #dba94466)!important;
+}
+.nav button.active:before{
+  left:0!important;right:0!important;bottom:0!important;height:53px!important;
+  background:linear-gradient(180deg,#bd9145 0%,#76501f 35%,#3b2916 100%)!important;border:1px solid #ffe19a!important;
+  box-shadow:inset 0 1px 5px #fff8,0 0 12px #e6b24eaa,0 5px 12px #000d!important;opacity:1!important;
+}
+.nav button.active img.nav-art-img{width:80px!important;height:80px!important;max-width:80px!important;max-height:80px!important;margin:0 auto -2px!important;
+  filter:drop-shadow(0 4px 5px #000e) drop-shadow(0 0 7px #ffd36b) drop-shadow(0 0 13px #d99a36)!important}
+.nav button.active svg.nav-symbol{width:70px!important;height:70px!important;filter:drop-shadow(0 0 8px #ffd36b)!important}
+.nav button.active span{font-size:10px!important;color:#fff0bd!important;text-shadow:0 1px 4px #000,0 0 7px #f0b94d99!important}
+.nav button:active{transform:translateY(-3px) scale(1.01)!important}
+.nav button.active:active{transform:translateY(-9px) scale(1.045)!important}
+@media(max-width:390px){
+  .nav{height:104px!important;min-height:104px!important;padding-left:2px!important;padding-right:2px!important;padding-bottom:max(7px,env(safe-area-inset-bottom))!important}
+  main{bottom:104px!important}
+  .nav button{height:90px!important;min-height:90px!important}
+  .nav button img.nav-art-img{width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important}
+  .nav button.active{height:100px!important;min-height:100px!important;transform:translateY(-8px) scale(1.035)!important}
+  .nav button.active img.nav-art-img{width:74px!important;height:74px!important;max-width:74px!important;max-height:74px!important}
+  .nav button span{font-size:8px!important}.nav button.active span{font-size:9px!important}
+}
+</style>
+
+</body>
+</html>
