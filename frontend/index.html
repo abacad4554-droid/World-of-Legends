@@ -729,7 +729,7 @@ body.section-clean-header .royal-back:before{pointer-events:none!important}
 <button class="military-tab" data-military-tab="arsenal" type="button"><img src="./assets/military/arsenal.png" alt=""><b>زرادخانه</b></button></div>
 <div class="military-section metal"><div class="military-section-head"><div><small>WORLD OF LEGENDS · COMMAND</small><h2 id="military-section-title">پایگاه زمینی</h2></div><span class="military-section-emblem" id="military-section-emblem">🏰</span></div><p class="military-intro" id="military-section-desc">ساخت و مدیریت زیرساخت‌های زمینی و پشتیبانی کشور</p><div class="military-build-grid" id="military-build-grid"></div><p class="military-feedback" id="military-feedback" aria-live="polite">برای آغاز، یکی از بخش‌های این دسته را انتخاب کن.</p></div></section>
 <section class="page" data-page="2"><div class="pagehead"><h1>فرمانروایی</h1><span>گزارش وضعیت کشور</span></div><div id="home-content"><div class="metal empty-state office-welcome"><img class="office-welcome-sticker" src="./assets/office/presidential-office-sticker.png" alt=""><strong>دفتر ریاست‌جمهوری</strong><p>به دفتر ریاست‌جمهوری خوش آمدی. برای آغاز بازی و تشکیل دولت، کشور موردنظرت را انتخاب کن.</p><button class="wide-btn royal-action-btn office-country-open" id="open-country-picker" type="button"><span class="royal-action-icon">♛</span><span>انتخاب کشور</span></button></div><div class="country-picker" id="country-picker" style="display:none">
-<div class="picker-pagehead"><button id="back-country-entry" class="picker-back royal-back" type="button" aria-label="بازگشت به دفتر"><img class="back-sticker" src="./assets/stickers/back-profile.png" alt=""><span>بازگشت</span></button><div><small>WORLD OF LEGENDS</small><b>انتخاب کشور</b></div><img class="picker-head-sticker" src="./assets/office/presidential-office-sticker.png" alt=""></div><div class="picker-hero"><div class="picker-kicker">WORLD OF LEGENDS · انتخاب سرزمین</div><div class="picker-title">کشور خودت را انتخاب کن</div><div class="picker-sub">پرچم، پایتخت، موقعیت جغرافیایی و وضعیت هر کشور را بررسی کن و سپس ریاست‌جمهوری خودت را آغاز کن.</div><div class="picker-stats"><div class="picker-stat"><b id="available-count">۴۳</b><span>کشور قابل انتخاب</span></div><div class="picker-stat"><b id="premium-count">۰</b><span>کشور ویژه</span></div></div></div>
+<div class="picker-pagehead"><button id="back-country-entry" class="picker-back royal-back" type="button" aria-label="بازگشت به دفتر"><img class="back-sticker" src="./assets/stickers/back-profile.png" alt=""><span>بازگشت</span></button><img class="picker-head-sticker" src="./assets/office/presidential-office-sticker.png" alt=""></div><div class="picker-hero"><div class="picker-kicker">WORLD OF LEGENDS · انتخاب سرزمین</div><div class="picker-title">کشور خودت را انتخاب کن</div><div class="picker-sub">پرچم، پایتخت، موقعیت جغرافیایی و وضعیت هر کشور را بررسی کن و سپس ریاست‌جمهوری خودت را آغاز کن.</div><div class="picker-stats"><div class="picker-stat"><b id="available-count">۴۳</b><span>کشور قابل انتخاب</span></div><div class="picker-stat"><b id="premium-count">۰</b><span>کشور ویژه</span></div></div></div>
 <div class="premium-plan"><div class="plan-top"><span class="plan-name">Premium 💎</span><span class="plan-price">ویژه</span></div><div class="plan-benefit">کشورهای دارای نشان Premium از ۲۵٪ منابع و نیروی انسانی بیشتر برخوردار می‌شوند.</div></div>
 <div class="premium-plan plus"><div class="plan-top"><span class="plan-name">Premium Plus 👑</span><span class="plan-price">ویژه پلاس</span></div><div class="plan-benefit">کشورهای دارای نشان Premium Plus از ۵۰٪ منابع و نیروی انسانی بیشتر برخوردار می‌شوند.</div></div>
 <div class="continent-tabs" id="continent-tabs">
@@ -1140,4 +1140,40 @@ body.light .currency-overview{background:linear-gradient(145deg,#fff,#e9edf2)}bo
 .military-section-emblem{width:66px!important;height:66px!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 .military-section-emblem img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #000c) drop-shadow(0 0 4px #d6aa5a55)}
 @media(max-width:390px){.nav button img.nav-art-img{width:62px!important;height:62px!important;max-width:62px!important;max-height:62px!important}.nav button.active img.nav-art-img{width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important}.military-tab img{width:43px;height:42px}.military-tab b{font-size:8px!important}}
+</style>
+<style id="wol-layout-correction-v20261228a">
+/* Navigation sticker artwork: reserve enough vertical room so the complete transparent PNGs remain visible. */
+.nav{height:146px!important;min-height:146px!important;padding:7px 5px max(16px,env(safe-area-inset-bottom))!important;align-items:end!important;overflow:visible!important}
+.nav button{height:128px!important;min-height:128px!important;overflow:visible!important;justify-content:flex-end!important;padding:0 1px 7px!important}
+.nav button img.nav-art-img{display:block!important;width:86px!important;height:86px!important;max-width:86px!important;max-height:86px!important;object-fit:contain!important;object-position:center center!important;padding:4px 5px 8px!important;margin:0 auto 0!important;overflow:visible!important;transform:none!important}
+.nav button.active{height:134px!important;min-height:134px!important;transform:translateY(-2px)!important}
+.nav button.active img.nav-art-img{width:90px!important;height:90px!important;max-width:90px!important;max-height:90px!important;padding:4px 5px 8px!important;margin:0 auto!important}
+.nav button span{font-size:9px!important;line-height:1.35!important;padding-top:3px!important}
+.nav button.active span{font-size:10px!important}
+.nav:after{height:16px!important}
+main{bottom:146px!important}
+/* Country flags are intentionally square, larger, and aligned to the top-left of each card. */
+.country-card{min-height:164px!important}
+.country-card-head{min-height:68px!important;align-items:flex-start!important;direction:ltr!important}
+.country-card-head .country-tier{direction:rtl}
+.country-flag{width:62px!important;height:62px!important;flex:0 0 62px!important;min-width:62px!important;min-height:62px!important;border-radius:11px!important;padding:3px!important;overflow:hidden!important}
+.country-flag img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:7px!important}
+/* Remove the centered country-picker heading; retain balanced left/right controls. */
+.picker-pagehead{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:66px!important;gap:12px!important}
+.picker-pagehead>div{display:none!important}
+.picker-pagehead .picker-back{justify-self:auto!important;flex:0 0 94px!important}
+.picker-pagehead .picker-head-sticker{display:block!important;width:48px!important;height:48px!important;object-fit:contain!important;margin-left:12px!important}
+@media(max-width:390px){
+  .nav{height:146px!important;min-height:146px!important;padding-left:2px!important;padding-right:2px!important;padding-bottom:max(16px,env(safe-area-inset-bottom))!important}
+  .nav button{height:128px!important;min-height:128px!important}
+  .nav button img.nav-art-img{width:82px!important;height:82px!important;max-width:82px!important;max-height:82px!important;padding:4px 5px 8px!important}
+  .nav button.active{height:134px!important;min-height:134px!important}
+  .nav button.active img.nav-art-img{width:86px!important;height:86px!important;max-width:86px!important;max-height:86px!important}
+  .nav button span{font-size:8px!important}
+  .nav button.active span{font-size:9px!important}
+  .country-card{min-height:164px!important;padding:9px!important}
+  .country-flag{width:60px!important;height:60px!important;flex-basis:60px!important;min-width:60px!important;min-height:60px!important}
+  .picker-pagehead .picker-back{width:84px!important;min-width:84px!important;flex-basis:84px!important}
+  .picker-pagehead .picker-head-sticker{width:42px!important;height:42px!important}
+}
 </style>
