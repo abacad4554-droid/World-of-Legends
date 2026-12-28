@@ -1,0 +1,11 @@
+به‌روزرسانی نمادهای نوار پایین
+
+تصاویر جدید:
+- frontend/assets/nav/map.png                 نقشه جهان (کره زمین)
+- frontend/assets/nav/commander.png            فرماندهی (تانک)
+- frontend/assets/nav/office.png               فرمانروایی (دفتر)
+- frontend/assets/nav/communications.png       ارتباطات (پیام)
+- frontend/assets/nav/alliance.png              اتحاد/کلن (سپر)
+
+frontend/index.html فقط برای تغییر شناسه کش تصاویر به‌روزرسانی شده است.
+هر پنج PNG روی بوم شفاف هم‌اندازه قرار گرفته‌اند تا تصویر کامل بماند و برش نخورد.
