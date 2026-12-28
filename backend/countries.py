@@ -17,7 +17,6 @@ COUNTRIES = [
     ("ID", "Indonesia", "اندونزی", "Jakarta", "🇮🇩"),
     ("TR", "Türkiye", "ترکیه", "Ankara", "🇹🇷"),
     ("SA", "Saudi Arabia", "عربستان سعودی", "Riyadh", "🇸🇦"),
-    ("NL", "Netherlands", "هلند", "Amsterdam", "🇳🇱"),
     ("CH", "Switzerland", "سوئیس", "Bern", "🇨🇭"),
     ("AR", "Argentina", "آرژانتین", "Buenos Aires", "🇦🇷"),
     ("PL", "Poland", "لهستان", "Warsaw", "🇵🇱"),
