@@ -827,7 +827,7 @@ body.section-clean-header .royal-back:before{pointer-events:none!important}
 <div class="continent-caption"><strong id="continent-title">کشورهای قاره آسیا</strong><small id="continent-count">۱۱ کشور</small></div><div class="country-grid" id="country-grid"><div class="muted">در حال دریافت کشورها...</div></div>
 <div class="picker-detail" id="picker-detail"><div class="detail-row"><div class="detail-flag" id="detail-flag"></div><div><div class="detail-name" id="detail-name"></div><div class="detail-sub" id="detail-sub"></div></div></div><div class="country-meta" id="detail-meta"></div><button class="wide-btn picker-confirm" id="choose">آغاز ریاست‌جمهوری</button><div class="picker-message" id="message"></div></div>
 </div></div><div class="country-profile-screen" id="country-profile-screen" aria-hidden="true"><div class="country-profile-wrap"><button class="country-profile-back" id="country-profile-back" type="button">← بازگشت به فهرست کشورها</button><div class="country-dossier"><div class="dossier-crown">♛</div><div class="dossier-flag" id="dossier-flag"></div><div class="dossier-title" id="dossier-title">نام کشور</div><div class="dossier-sub" id="dossier-sub"></div><div class="dossier-type" id="dossier-type"></div><div class="dossier-section-title">وضعیت آغازین کشور</div><div class="dossier-stats" id="dossier-stats"></div><div class="dossier-section-title">همسایه‌های زمینی</div><div class="dossier-neighbors" id="dossier-land-neighbors"></div><div class="dossier-section-title">همسایه‌ها و مرزهای دریایی</div><div class="dossier-neighbors" id="dossier-sea-neighbors"></div><div class="dossier-note">اطلاعات منابع، جمعیت و رفاه در این مرحله مقادیر آغازین شبیه‌سازی بازی هستند و ممکن است در نسخه‌های بعدی متعادل‌سازی شوند.</div><button class="dossier-start" id="dossier-start" type="button">♛ شروع فرماندهی ♛</button></div></div></div></section>
-<section class="page" data-page="3"><div class="pagehead"><h1>نقشه جهان</h1><span>نمای کلی کشورهای جهان</span></div><div class="metal" style="padding:10px"><div class="map-preview"><div class="map-label">نقشه تعاملی در مرحله توسعه</div></div></div><p class="muted">در نسخه نقشه، مرزهای جغرافیایی کشورها، وضعیت انتخاب و اطلاعات هر کشور به این بخش متصل خواهد شد.</p><div class="list-card metal"><div class="ico" data-icon="globe"></div><div><strong>اطلاعات کشورها</strong><small>کشورهای قابل انتخاب و وضعیت ریاست‌جمهوری</small></div></div></section>
+<section class="page" data-page="3"><div class="pagehead"><h1>نقشه جهان</h1><span>نمای کلی کشورهای جهان</span></div><div class="metal" style="padding:10px"><div class="wol-globe-shell"><div id="wol-globe-preview" aria-label="کره سه‌بعدی زمین"></div><div id="wol-globe-message" role="status">در حال بارگذاری کره زمین…</div></div><p class="muted">برای چرخاندن زمین بکشید؛ برای بزرگ‌نمایی از دو انگشت استفاده کنید.</p><button type="button" class="wide-btn" id="wol-globe-open">باز کردن نقشه تعاملی کشورها</button></div><p class="muted">برای مشاهده مرزها و انتخاب کشور، نقشه تعاملی را باز کنید.</p><div class="list-card metal"><div class="ico" data-icon="globe"></div><div><strong>اطلاعات کشورها</strong><small>کشورهای قابل انتخاب و وضعیت ریاست‌جمهوری</small></div></div></section>
 <section class="page" data-page="4"><div class="pagehead royal-pagehead"><h1>کلن</h1><button class="back-btn royal-back" data-back="home" aria-label="بازگشت"><img class="back-sticker" src="./assets/stickers/back-clan.png" alt=""><span>بازگشت</span></button></div>
 <div id="clan-no-membership"><div class="metal clan-welcome"><div class="clan-crest"><img src="./assets/stickers/clan-hall.png" alt=""></div><div><b>به تالار کلن‌ها خوش آمدی</b><small>کلن خودت را بساز یا به یکی از اتحادهای موجود بپیوند.</small></div></div>
 <div class="clan-entry-grid"><button class="metal clan-entry royal-clan-entry" id="show-create-clan" type="button"><img src="./assets/stickers/clan-create.png" alt=""><b>ساخت کلن</b><small>تأسیس اتحاد و انتخاب نشان</small><span class="royal-entry-glint">✦</span></button><button class="metal clan-entry royal-clan-entry" id="show-join-clans" type="button"><img src="./assets/stickers/clan-join.png" alt=""><b>پیوستن به کلن</b><small>بررسی کلن‌های آماده پذیرش</small><span class="royal-entry-glint">✦</span></button></div>
@@ -1164,11 +1164,40 @@ restoreAdmin();restoreNavArt();load();
  }
  function openMap(){buildOverlay();overlay.classList.add('open');document.body.classList.add('map-open');opening=true;let n=0;const wait=setInterval(()=>{if(window.maplibregl){clearInterval(wait);initMap();setTimeout(()=>map?.resize(),180)}if(++n>80){clearInterval(wait);status('نقشه بارگذاری نشد؛ اتصال اینترنت را بررسی کن.')}},100)}
  function closeMap(){if(!overlay)return;overlay.classList.remove('open');document.body.classList.remove('map-open');opening=false;showPage(2)}
- document.querySelectorAll('[data-nav="3"]').forEach(b=>b.addEventListener('click',()=>setTimeout(openMap,30)));
+ document.getElementById('wol-globe-open').addEventListener('click',openMap);
  window.updateWorldMapSelection=applyCountrySelection;
 })();
 </script>
 
+<style id="wol-globe-preview-style">
+.wol-globe-shell{position:relative;width:100%;height:clamp(270px,82vw,560px);overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,#153a60 0%,#071525 58%,#020811 100%);border:1px solid #40536a;box-shadow:inset 0 0 35px #0008;direction:ltr}
+#wol-globe-preview{position:absolute;inset:0;touch-action:none}
+#wol-globe-message{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#d9c79e;font-size:13px;direction:rtl}
+#wol-globe-message[hidden]{display:none}
+#wol-globe-open{width:100%;margin:8px 0}
+</style>
+<script>
+// Embedded globe preview. Full map retains the existing country-selection workflow.
+(function(){
+ let globe=null,starting=false;
+ const el=document.getElementById('wol-globe-preview'), msg=document.getElementById('wol-globe-message');
+ function start(){
+  if(!el||!el.offsetWidth)return;
+  if(globe){globe.resize();return;}
+  if(starting)return;
+  if(!window.maplibregl){msg.textContent='کتابخانه نقشه بارگذاری نشد؛ اینترنت را بررسی کنید.';return;}
+  starting=true;
+  try{
+   globe=new maplibregl.Map({container:el,style:{version:8,projection:{type:'globe'},sources:{earth:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Imagery © Esri, Maxar and contributors'}},layers:[{id:'earth',type:'raster',source:'earth'}]},center:[85,15],zoom:0.65,minZoom:0.3,maxZoom:4,renderWorldCopies:false,dragRotate:false,pitchWithRotate:false,attributionControl:true});
+   globe.touchZoomRotate.disableRotation();
+   globe.on('load',()=>{msg.hidden=true;globe.resize();});
+   globe.on('error',()=>{if(!globe.loaded())msg.textContent='دریافت تصاویر زمین ناموفق بود؛ اینترنت را بررسی کنید.';});
+  }catch(e){globe=null;msg.textContent='نمای سه‌بعدی در این مرورگر در دسترس نیست.';console.warn(e);}
+  finally{starting=false;}
+ }
+ document.querySelectorAll('[data-nav="3"]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(start)));
+})();
+</script>
 <style id="wol-royal-ideology-refinement-v20261228">
 /* Bottom navigation: consistent, smaller stickers with the office icon centred in its own slot. */
 .nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding-left:5px!important;padding-right:5px!important;min-height:96px!important;height:104px!important;align-items:end!important}
