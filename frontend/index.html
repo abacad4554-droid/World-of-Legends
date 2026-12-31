@@ -977,15 +977,13 @@ function renderHome(c){
       <div class="office-metric approval"><img class="metric-icon" src="./assets/office/approval.webp?v=20261227e" alt="نماد رضایت مردم"><small>رضایت مردم</small><strong>${fmt(approval)}٪</strong></div>
     </div>
   </div>
-  <div class="section-title">بخش‌های فرمانروایی</div>
+  <div class="section-title">مدیریت کشور</div>
   <div class="realm-grid" aria-label="بخش‌های فرمانروایی">
     ${realmTiles.map(([key,label,sub,art])=>`<button type="button" class="realm-tile realm-${key}" data-realm-section="${key}"><span class="realm-art"><img class="realm-sticker" src="./assets/realm/${key}.webp?v=17" alt=""></span><span class="realm-caption"><b>${label}</b><small>${sub}</small></span></button>`).join('')}
   </div>
-  <div class="section-title">بخش‌های مدیریتی فرمانروایی</div>
   <div class="office-subsections">
     <button type="button" class="office-subsection" data-office-section="economy"><img class="office-sticker" src="./assets/office/economy-sticker.webp?v=20261227e" alt="نماد مدیریت اقتصادی"><b>اقتصادی</b><small>خزانه، درآمد، منابع و تجارت</small><span class="office-open">ورود به مدیریت ←</span></button>
     <button type="button" class="office-subsection" data-office-section="politics"><img class="office-sticker" src="./assets/office/politics-sticker.webp?v=20261227e" alt="نماد مدیریت سیاسی"><b>سیاسی</b><small>دولت، قوانین و رضایت عمومی</small><span class="office-open">ورود به مدیریت ←</span></button>
-    <button type="button" class="office-subsection" data-office-section="military"><img class="office-sticker" src="./assets/office/military-sticker.webp?v=20261227e" alt="نماد مدیریت نظامی"><b>نظامی</b><small>قدرت دفاعی و آمادگی نیروها</small><span class="office-open">ورود به مدیریت ←</span></button>
   </div>
   <div class="section-title">ذخایر منابع کشور</div>
   <div class="metal office-resource-list">
@@ -995,8 +993,6 @@ function renderHome(c){
     <div class="office-resource-item"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b>${fmt(c.uranium)}</b><small>اورانیوم</small></div>
     <div class="office-resource-item"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b>${fmt(c.steel)}</b><small>فولاد</small></div>
   </div>
-  <div class="section-title">دارایی و توان کشور</div>
-  <div class="stats">${stat('دارایی خزانه ملی',c.treasury,'wallet','بودجه و ذخایر مالی')}${stat('قدرت نظامی',c.military_power,'shield','توان دفاعی کشور')}${stat('قدرت کل کشور',totalCountryPower(c),'shield','نیروی نظامی + قدرت سازه‌ها')}</div>
   </div><div id="office-detail" style="display:none"></div>`;
   const host=$('home-content');host._officeCountry=c;
   if(!host.dataset.officeEvents){
@@ -1049,7 +1045,7 @@ const realmTiles=[
 const ministryItems=[["foreign", "وزارت خارجه", "روابط خارجی و دیپلماسی", "🌐", "#397fa8"], ["treasury", "وزارت خزانه‌داری", "بودجه، درآمد و مدیریت خزانه", "🏦", "#b18a37"], ["war", "وزارت جنگ", "مدیریت امور نظامی کشور", "🛡️", "#9c4949"], ["agriculture", "وزارت کشاورزی", "توسعه کشاورزی و تأمین غذا", "🌾", "#53864d"], ["energy", "وزارت انرژی", "مدیریت منابع و تولید انرژی", "⚡", "#3e8baf"], ["trade", "وزارت بازرگانی", "تجارت و مبادلات اقتصادی", "⚖️", "#aa783e"], ["housing", "وزارت مسکن و شهرسازی", "توسعه شهرها و مسکن", "🏙️", "#6575a6"], ["security", "وزارت امنیت", "امنیت و ثبات داخلی", "🔐", "#586f88"], ["labor", "وزارت کار", "اشتغال و نیروی کار", "⚙️", "#927148"]];
 function openRealmSection(key,c){
  const item=realmTiles.find(x=>x[0]===key);if(!item||!c)return;
- const rows={infra:[['قدرت سازه‌ها',fmt(c.building_power)],['منابع توسعه','طلا، نفت، گاز، اورانیوم و فولاد']],ministry:[['ساختار دولت','ریاست‌جمهوری'],['کابینه','در حال تشکیل']],media:[['اخبار کشور','هنوز خبری ثبت نشده است']],ranking:[['قدرت کل کشور',fmt(totalCountryPower(c))],['رتبه جهانی','نیازمند اتصال به سرور']],market:[['طلا',fmt(c.gold)],['نفت',fmt(c.oil)],['گاز',fmt(c.gas)],['اورانیوم',fmt(c.uranium)],['فولاد',fmt(c.steel)]],territory:[['کشور',c.name_fa],['پایتخت',c.capital],['جمعیت',fmt(c.population)]]}[key];
+ const rows={infra:[['قدرت سازه‌ها',fmt(c.building_power)],['منابع توسعه','طلا، نفت، گاز، اورانیوم و فولاد']],ministry:[],media:[['اخبار کشور','هنوز خبری ثبت نشده است']],ranking:[['قدرت کل کشور',fmt(totalCountryPower(c))],['رتبه جهانی','نیازمند اتصال به سرور']],market:[['طلا',fmt(c.gold)],['نفت',fmt(c.oil)],['گاز',fmt(c.gas)],['اورانیوم',fmt(c.uranium)],['فولاد',fmt(c.steel)]],territory:[['کشور',c.name_fa],['پایتخت',c.capital],['جمعیت',fmt(c.population)]]}[key];
  $('office-dashboard').style.display='none';const detail=$('office-detail');detail.style.display='block';
  detail.innerHTML=`<div class="office-detail-head"><button type="button" class="office-back" data-office-back>← بازگشت به فرمانروایی</button><div class="realm-detail-banner realm-${key}"><img src="./assets/realm/${key}.webp?v=20" alt=""><div><small>${c.name_fa} · دفتر ریاست‌جمهوری</small><h2>${item[1]}</h2><p>${item[2]}؛ مدیریت و بررسی اطلاعات این بخش از کشور.</p></div></div></div>${key==='ministry'?`<div class="section-title">وزارتخانه‌ها</div><div class="ministry-grid">${ministryItems.map(([id,name,desc])=>`<button type="button" class="ministry-tile" data-ministry="${id}"><img src="./assets/ministries/${id}.svg" alt=""><b>${name}</b><small>${desc}</small></button>`).join('')}</div>`:''}<div class="office-detail-grid">${rows.map(([label,value])=>`<div class="metal office-detail-card"><small>${label}</small><strong>${value}</strong></div>`).join('')}</div><p class="office-demo-note">نمای اولیه فرانت‌اند؛ امکانات تعاملی این بخش هنوز به سرور متصل نشده‌اند.</p>`;
  detail.scrollIntoView({behavior:'smooth',block:'start'});
