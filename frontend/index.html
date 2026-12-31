@@ -4,7 +4,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="wol-build" content="2026.12.28-country-premium-flags-v4">
+<meta name="wol-build" content="2026.12.31-nav-touch-v18">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d12">
 <title>World of Legends</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script><script src="./config.js"></script>
@@ -908,7 +908,7 @@ const navArt={
 4:{royal:'<path d="m20 27 17-13 11 13 11-13 17 13-7 46H27z"/><path d="M28 39h40M34 52h28M39 64h18"/>',engraved:'<path d="m16 24 20-16 12 16L60 8l20 16-8 52H24z"/><path d="m29 39 38 25M67 39 29 64M48 24v43"/>',war:'<path d="M18 19 48 8l30 11v48L48 88 18 67V19Z"/><path d="m30 30 36 36M66 30 30 66M48 19v57"/>'}};
 const navLabels={0:'ارتباطات',1:'فرماندهی',2:'دفتر',3:'نقشه جهان',4:'کلن'};
 const modernNavFiles={0:'communications',1:'commander',2:'office',3:'map',4:'alliance'};
-function drawNavArt(page,preset='modern',uploaded=null){const b=nav.find(x=>Number(x.dataset.nav)===page);if(!b)return;const old=b.querySelector('svg,img');if(uploaded){const im=document.createElement('img');im.className='nav-art-img';im.src=uploaded;im.alt=navLabels[page];old?.replaceWith(im);return}if(preset==='modern'){const im=document.createElement('img');im.className='nav-art-img';im.src=`assets/nav/${modernNavFiles[page]}.png?v=20261228a`;im.alt=navLabels[page];old?.replaceWith(im);return}const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 96 96');svg.setAttribute('class','nav-symbol');svg.setAttribute('aria-hidden','true');svg.innerHTML=`<defs><linearGradient id="g${page}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${preset==='war'?'#fff0bd':'#fff1b5'}"/><stop offset=".48" stop-color="${preset==='engraved'?'#c5a66b':'#e6c16d'}"/><stop offset="1" stop-color="#805522"/></linearGradient></defs><circle cx="48" cy="48" r="42" fill="#17191b" stroke="#9b7945" stroke-width="2"/><circle cx="48" cy="48" r="36" fill="url(#g${page})" fill-opacity=".12" stroke="#e1c27d" stroke-opacity=".65" stroke-width="1"/><g fill="none" stroke="url(#g${page})" stroke-width="${preset==='engraved'?1.5:2.4}" stroke-linecap="round" stroke-linejoin="round">${navArt[page][preset]}</g><path d="M48 2v5M48 89v5M2 48h5M89 48h5" stroke="#e6c16d" stroke-width="2"/>`;old?.replaceWith(svg)}
+function drawNavArt(page,preset='modern',uploaded=null){const b=nav.find(x=>Number(x.dataset.nav)===page);if(!b)return;const old=b.querySelector('svg,img');if(uploaded){const im=document.createElement('img');im.className='nav-art-img';im.src=uploaded;im.alt=navLabels[page];old?.replaceWith(im);return}if(preset==='modern'){const im=document.createElement('img');im.className='nav-art-img';im.src=`assets/nav/${modernNavFiles[page]}.png?v=20261231b`;im.alt=navLabels[page];old?.replaceWith(im);return}const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 96 96');svg.setAttribute('class','nav-symbol');svg.setAttribute('aria-hidden','true');svg.innerHTML=`<defs><linearGradient id="g${page}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${preset==='war'?'#fff0bd':'#fff1b5'}"/><stop offset=".48" stop-color="${preset==='engraved'?'#c5a66b':'#e6c16d'}"/><stop offset="1" stop-color="#805522"/></linearGradient></defs><circle cx="48" cy="48" r="42" fill="#17191b" stroke="#9b7945" stroke-width="2"/><circle cx="48" cy="48" r="36" fill="url(#g${page})" fill-opacity=".12" stroke="#e1c27d" stroke-opacity=".65" stroke-width="1"/><g fill="none" stroke="url(#g${page})" stroke-width="${preset==='engraved'?1.5:2.4}" stroke-linecap="round" stroke-linejoin="round">${navArt[page][preset]}</g><path d="M48 2v5M48 89v5M2 48h5M89 48h5" stroke="#e6c16d" stroke-width="2"/>`;old?.replaceWith(svg)}
 function restoreNavArt(){nav.forEach(b=>{const page=Number(b.dataset.nav),preset=localStorage.getItem('wol-nav-preset-'+page)||'modern',img=localStorage.getItem('wol-nav-image-'+page);drawNavArt(page,preset,img)});document.querySelectorAll('.nav-preset').forEach(sel=>sel.value=localStorage.getItem('wol-nav-preset-'+sel.dataset.navPreset)||'modern')}
 document.querySelectorAll('.nav-preset').forEach(sel=>sel.addEventListener('change',()=>{const page=Number(sel.dataset.navPreset);localStorage.setItem('wol-nav-preset-'+page,sel.value);localStorage.removeItem('wol-nav-image-'+page);const upload=document.querySelector(`[data-nav-upload="${page}"]`);if(upload)upload.value='';drawNavArt(page,sel.value,null)}));
 document.querySelectorAll('.nav-upload').forEach(inp=>inp.addEventListener('change',async()=>{const f=inp.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){ $('admin-message').textContent='لطفاً یک فایل تصویری انتخاب کن.';return}if(f.size>2*1024*1024){$('admin-message').textContent='حجم تصویر باید کمتر از ۲ مگابایت باشد.';inp.value='';return}const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});const page=Number(inp.dataset.navUpload);try{localStorage.setItem('wol-nav-image-'+page,data);drawNavArt(page,'royal',data);$('admin-message').textContent=`تصویر ${navLabels[page]} اعمال شد؛ برای نگهداری ذخیره تنظیمات را بزن.`}catch(e){$('admin-message').textContent='ذخیره نشد؛ تصویر کوچک‌تری انتخاب کن.'}}));
@@ -1490,5 +1490,20 @@ main{bottom:108px!important}
 .realm-caption b{font-size:clamp(12px,3.6vw,17px)!important;line-height:1.5!important;color:#fff5df!important}.realm-caption small{font-size:clamp(9px,2.6vw,12px)!important;line-height:1.5!important;color:#e3d8c9!important}
 @media(min-width:500px){.realm-tile{min-height:110px!important}.realm-sticker{height:66px!important;max-width:78px!important}}
 </style>
+<style id="wol-touch-nav-v18">
+/* Disable accidental long-press selection in the game, but keep form fields editable. */
+html,body,#app{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+.nav,.nav button,.nav img,.nav svg{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.nav img{-webkit-user-drag:none!important;pointer-events:none!important}
+.nav button img.nav-art-img,.nav button svg.nav-symbol{width:clamp(62px,21vw,88px)!important;height:clamp(62px,21vw,88px)!important;max-width:100%!important;max-height:88px!important;padding:0!important;flex-shrink:0!important;object-fit:contain!important;margin:0 auto!important}
+.nav button.active img.nav-art-img,.nav button.active svg.nav-symbol{width:clamp(66px,22vw,94px)!important;height:clamp(66px,22vw,94px)!important;max-width:100%!important;max-height:94px!important}
+.nav button{justify-content:flex-end!important;gap:0!important;padding-bottom:4px!important}
+.nav button span{font-size:clamp(8px,2.3vw,11px)!important}
+</style>
+<script>
+document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea,select,[contenteditable="true"]'))e.preventDefault();});
+document.addEventListener('dragstart',function(e){if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault();});
+</script>
 </body>
 </html>
