@@ -814,6 +814,15 @@ body.section-clean-header .royal-back:before{pointer-events:none!important}
 .realm-detail-banner h2{margin:5px 0;font-size:21px;color:#ffe4a8}.realm-detail-banner p{margin:0;line-height:1.7;font-size:13px;color:#d4d7de}.realm-detail-banner small{color:#c3a773}
 .ministry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}.ministry-tile{font:inherit;color:#f6e8cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:135px;padding:12px 6px;border:1px solid #a28a5c;border-radius:17px;background:linear-gradient(145deg,#293b50,#101824);box-shadow:inset 0 1px 2px #ffffff25,0 4px 9px #0006;cursor:pointer;text-align:center}.ministry-tile img{width:68px;height:68px;object-fit:contain}.ministry-tile b{font-size:14px}.ministry-tile small{font-size:11px;color:#c5cbd5;line-height:1.5}.ministry-tile:active{transform:scale(.98)}
 </style>
+<style id="office-section-colors-v21">
+.realm-detail-banner[class*="realm-"]{background:linear-gradient(145deg,var(--light),var(--dark) 80%);border-color:var(--rim);box-shadow:inset 0 1px 2px #ffffff35,0 5px 16px #0007,0 0 12px var(--glow)}
+.ministry-detail-banner{background:linear-gradient(145deg,color-mix(in srgb,var(--ministry-accent) 48%,#101824),#101824 85%);border-color:var(--ministry-accent);box-shadow:inset 0 1px 2px #ffffff35,0 5px 16px #0007}
+.ministry-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ministry-tile{min-width:0;min-height:120px;padding:8px 3px;gap:4px}
+.ministry-tile img{width:clamp(42px,14vw,68px);height:clamp(42px,14vw,68px)}
+.ministry-tile b{font-size:clamp(10px,3vw,14px);line-height:1.5;overflow-wrap:anywhere}
+.ministry-tile small{font-size:clamp(9px,2.4vw,11px);line-height:1.5;overflow-wrap:anywhere}
+</style>
 </head>
 <body><div id="app">
 <header class="topbar"><div class="crest header-country-flag" id="crest" aria-label="پرچم کشور"><span class="wol-flag-placeholder">WORLD OF<br>LEGENDS</span></div><div class="header-resources" aria-label="منابع کشور"><div class="head-resource" title="طلا"><img src="./assets/resources/gold.png?v=20261227d" alt=""><b id="head-gold">۰</b><small>طلا</small></div><div class="head-resource" title="نفت"><img src="./assets/resources/oil.png?v=20261227d" alt=""><b id="head-oil">۰</b><small>نفت</small></div><div class="head-resource" title="گاز"><img src="./assets/resources/gas.png?v=20261227d" alt=""><b id="head-gas">۰</b><small>گاز</small></div><div class="head-resource" title="اورانیوم"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b id="head-uranium">۰</b><small>اورانیوم</small></div><div class="head-resource" title="فولاد"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b id="head-steel">۰</b><small>فولاد</small></div></div><button class="profile-shortcut" id="open-profile" aria-label="پروفایل"><span class="profile-shortcut-image" id="top-avatar">👤</span><small class="level-insignia"><span>LV</span><b id="top-level">۱</b></small></button></header>
@@ -1005,7 +1014,7 @@ function renderHome(c){
       const ministry=ev.target.closest('[data-ministry]');
       if(ministry){
         const m=ministryItems.find(x=>x[0]===ministry.dataset.ministry);if(!m)return;
-        const d=$('office-detail');d.innerHTML=`<button type="button" class="office-back" data-ministry-back>← بازگشت به وزارت کل</button><div class="realm-detail-banner"><img src="./assets/ministries/${m[0]}.svg" alt=""><div><small>${host._officeCountry.name_fa}</small><h2>${m[1]}</h2><p>${m[2]}</p></div></div><p class="office-demo-note">نمای اولیه وزارتخانه؛ امکانات مدیریتی در مراحل بعد تکمیل می‌شود.</p>`;d.scrollIntoView({block:'start'});return;
+        const d=$('office-detail');d.innerHTML=`<button type="button" class="office-back" data-ministry-back>← بازگشت به وزارت کل</button><div class="realm-detail-banner ministry-detail-banner" style="--ministry-accent:${m[4]}"><img src="./assets/ministries/${m[0]}.svg" alt=""><div><small>${host._officeCountry.name_fa}</small><h2>${m[1]}</h2><p>${m[2]}</p></div></div><p class="office-demo-note">نمای اولیه وزارتخانه؛ امکانات مدیریتی در مراحل بعد تکمیل می‌شود.</p>`;d.scrollIntoView({block:'start'});return;
       }
       if(ev.target.closest('[data-ministry-back]')){openRealmSection('ministry',host._officeCountry);return;}
       const realm=ev.target.closest('[data-realm-section]');
