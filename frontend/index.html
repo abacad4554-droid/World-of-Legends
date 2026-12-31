@@ -789,6 +789,21 @@ body.section-clean-header .royal-back:before{pointer-events:none!important}
 .country-card-head .country-tier{box-sizing:border-box!important;min-width:0!important;max-width:calc(100% - 70px)!important;flex:0 1 auto!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;padding:4px 5px!important;font-size:9px!important}
 @media(max-width:390px){.country-card-head .country-tier{max-width:calc(100% - 63px)!important;font-size:8px!important;padding:3px 4px!important}}
 </style>
+<style id="realm-premium-v17">
+.realm-grid{gap:12px!important}
+.realm-tile{position:relative!important;min-height:104px!important;overflow:hidden!important;isolation:isolate!important;border:1px solid var(--rim)!important;border-radius:18px!important;padding:9px!important;background:linear-gradient(150deg,var(--light),var(--dark) 75%)!important;box-shadow:inset 0 1px 1px #ffffff80,inset 0 -3px 5px #0008,0 5px 12px #0009,0 0 10px var(--glow)!important;transition:transform .15s ease!important}
+.realm-tile:before{content:"";position:absolute;inset:3px;border:1px solid #ffffff24;border-radius:14px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 20% 0%,#ffffff20,transparent 65%)}
+.realm-infra{--light:#245f91;--dark:#101d35;--rim:#60a6dd;--glow:#286b9a40}
+.realm-ministry{--light:#695036;--dark:#251c29;--rim:#c89b5e;--glow:#aa723740}
+.realm-media{--light:#633b78;--dark:#241a38;--rim:#b47bcb;--glow:#a455bd40}
+.realm-ranking{--light:#35634f;--dark:#142b2a;--rim:#75b78a;--glow:#439c6b40}
+.realm-market{--light:#236573;--dark:#102c39;--rim:#58b6c4;--glow:#3d9caf40}
+.realm-territory{--light:#783f48;--dark:#311d2b;--rim:#cf8182;--glow:#ae525540}
+.realm-art{flex:0 0 36%!important;min-width:0!important;align-self:center!important}
+.realm-sticker{width:100%!important;max-width:70px!important;height:66px!important;object-fit:contain!important;filter:drop-shadow(0 4px 3px #000b)!important}
+.realm-caption{padding:2px 4px!important}.realm-caption b{font-size:clamp(12px,3.5vw,17px)!important;text-shadow:0 2px 3px #0009}.realm-caption small{font-size:clamp(9px,2.5vw,12px)!important;color:#f1e4d7!important}
+@media(max-width:360px){.realm-grid{gap:8px!important}.realm-tile{padding:6px!important;min-height:88px!important}.realm-sticker{height:53px!important}}
+</style>
 </head>
 <body><div id="app">
 <header class="topbar"><div class="crest header-country-flag" id="crest" aria-label="پرچم کشور"><span class="wol-flag-placeholder">WORLD OF<br>LEGENDS</span></div><div class="header-resources" aria-label="منابع کشور"><div class="head-resource" title="طلا"><img src="./assets/resources/gold.png?v=20261227d" alt=""><b id="head-gold">۰</b><small>طلا</small></div><div class="head-resource" title="نفت"><img src="./assets/resources/oil.png?v=20261227d" alt=""><b id="head-oil">۰</b><small>نفت</small></div><div class="head-resource" title="گاز"><img src="./assets/resources/gas.png?v=20261227d" alt=""><b id="head-gas">۰</b><small>گاز</small></div><div class="head-resource" title="اورانیوم"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b id="head-uranium">۰</b><small>اورانیوم</small></div><div class="head-resource" title="فولاد"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b id="head-steel">۰</b><small>فولاد</small></div></div><button class="profile-shortcut" id="open-profile" aria-label="پروفایل"><span class="profile-shortcut-image" id="top-avatar">👤</span><small class="level-insignia"><span>LV</span><b id="top-level">۱</b></small></button></header>
@@ -945,7 +960,7 @@ function renderHome(c){
   </div>
   <div class="section-title">بخش‌های فرمانروایی</div>
   <div class="realm-grid" aria-label="بخش‌های فرمانروایی">
-    ${realmTiles.map(([key,label,sub,art])=>`<button type="button" class="realm-tile realm-${key}" data-realm-section="${key}"><span class="realm-art"><img class="realm-sticker" src="./assets/realm/${key}.svg" alt=""></span><span class="realm-caption"><b>${label}</b><small>${sub}</small></span></button>`).join('')}
+    ${realmTiles.map(([key,label,sub,art])=>`<button type="button" class="realm-tile realm-${key}" data-realm-section="${key}"><span class="realm-art"><img class="realm-sticker" src="./assets/realm/${key}.webp?v=17" alt=""></span><span class="realm-caption"><b>${label}</b><small>${sub}</small></span></button>`).join('')}
   </div>
   <div class="section-title">بخش‌های مدیریتی فرمانروایی</div>
   <div class="office-subsections">
