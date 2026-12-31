@@ -823,6 +823,7 @@ body.section-clean-header .royal-back:before{pointer-events:none!important}
 .ministry-tile b{font-size:clamp(10px,3vw,14px);line-height:1.5;overflow-wrap:anywhere}
 .ministry-tile small{font-size:clamp(9px,2.4vw,11px);line-height:1.5;overflow-wrap:anywhere}
 </style>
+<style id="science-bank-v23">.realm-science{--light:#315c83;--dark:#14233d;--rim:#78a9e1;--glow:#467fbc50}.realm-bank{--light:#68542c;--dark:#292316;--rim:#c5a05c;--glow:#b68b3e50}</style>
 </head>
 <body><div id="app">
 <header class="topbar"><div class="crest header-country-flag" id="crest" aria-label="پرچم کشور"><span class="wol-flag-placeholder">WORLD OF<br>LEGENDS</span></div><div class="header-resources" aria-label="منابع کشور"><div class="head-resource" title="طلا"><img src="./assets/resources/gold.png?v=20261227d" alt=""><b id="head-gold">۰</b><small>طلا</small></div><div class="head-resource" title="نفت"><img src="./assets/resources/oil.png?v=20261227d" alt=""><b id="head-oil">۰</b><small>نفت</small></div><div class="head-resource" title="گاز"><img src="./assets/resources/gas.png?v=20261227d" alt=""><b id="head-gas">۰</b><small>گاز</small></div><div class="head-resource" title="اورانیوم"><img src="./assets/resources/uranium.png?v=20261227d" alt=""><b id="head-uranium">۰</b><small>اورانیوم</small></div><div class="head-resource" title="فولاد"><img src="./assets/resources/steel.png?v=20261227d" alt=""><b id="head-steel">۰</b><small>فولاد</small></div></div><button class="profile-shortcut" id="open-profile" aria-label="پروفایل"><span class="profile-shortcut-image" id="top-avatar">👤</span><small class="level-insignia"><span>LV</span><b id="top-level">۱</b></small></button></header>
@@ -979,7 +980,7 @@ function renderHome(c){
   </div>
   <div class="section-title">مدیریت کشور</div>
   <div class="realm-grid" aria-label="بخش‌های فرمانروایی">
-    ${realmTiles.map(([key,label,sub,art])=>`<button type="button" class="realm-tile realm-${key}" data-realm-section="${key}"><span class="realm-art"><img class="realm-sticker" src="./assets/realm/${key}.webp?v=17" alt=""></span><span class="realm-caption"><b>${label}</b><small>${sub}</small></span></button>`).join('')}
+    ${realmTiles.map(([key,label,sub,art])=>`<button type="button" class="realm-tile realm-${key}" data-realm-section="${key}"><span class="realm-art"><img class="realm-sticker" src="./assets/realm/${key}.${['science','bank'].includes(key)?'svg':'webp'}?v=23" alt=""></span><span class="realm-caption"><b>${label}</b><small>${sub}</small></span></button>`).join('')}
   </div>
   <div class="office-subsections">
     <button type="button" class="office-subsection" data-office-section="economy"><img class="office-sticker" src="./assets/office/economy-sticker.webp?v=20261227e" alt="نماد مدیریت اقتصادی"><b>اقتصادی</b><small>خزانه، درآمد، منابع و تجارت</small><span class="office-open">ورود به مدیریت ←</span></button>
@@ -1007,6 +1008,12 @@ function renderHome(c){
         if(status)status.textContent='ایدئولوژی حکومت ذخیره شد: '+ideology.querySelector('b').textContent;
         return;
       }
+      const science=ev.target.closest('[data-science]');
+      if(science){
+        const m=scienceItems.find(x=>x[0]===science.dataset.science);if(!m)return;
+        const d=$('office-detail');d.innerHTML=`<button type="button" class="office-back" data-science-back>← بازگشت به علم و فناوری</button><div class="realm-detail-banner realm-science"><img src="./assets/realm/${m[0]}.svg" alt=""><div><small>${host._officeCountry.name_fa}</small><h2>${m[1]}</h2><p>${m[2]}</p></div></div><p class="office-demo-note">نمای اولیه؛ امکانات این بخش هنوز به سرور متصل نشده‌اند.</p>`;d.scrollIntoView({block:'start'});return;
+      }
+      if(ev.target.closest('[data-science-back]')){openRealmSection('science',host._officeCountry);return;}
       const ministry=ev.target.closest('[data-ministry]');
       if(ministry){
         const m=ministryItems.find(x=>x[0]===ministry.dataset.ministry);if(!m)return;
@@ -1040,14 +1047,16 @@ function renderHome(c){
 const realmTiles=[
  ['infra','زیرساخت','ساخت و توسعه','🏗️'],['ministry','وزارت کل','دولت و وزارتخانه‌ها','🏛️'],
  ['media','رسانه','اخبار و اطلاعیه‌ها','📰'],['ranking','رتبه‌بندی','جایگاه کشورها','🏆'],
- ['market','بازار جهانی','منابع و تجارت','🌐'],['territory','قلمرو','محدوده کشور','🗺️']
+ ['market','بازار جهانی','منابع و تجارت','🌐'],['territory','قلمرو','محدوده کشور','🗺️'],
+ ['science','علم و فناوری','پژوهش و توسعه فناوری','🔬'],['bank','بانک ملی','مدیریت پول و امور بانکی','🏦']
 ];
+const scienceItems=[['research','پژوهشگاه','پژوهش و توسعه دانش'],['laboratory','آزمایشگاه','آزمایش و بررسی فناوری'],['university','دانشگاه','آموزش و تربیت پژوهشگر'],['aerospace','مرکز هوافضا','پژوهش و توسعه هوافضا']];
 const ministryItems=[["foreign", "وزارت خارجه", "روابط خارجی و دیپلماسی", "🌐", "#397fa8"], ["treasury", "وزارت خزانه‌داری", "بودجه، درآمد و مدیریت خزانه", "🏦", "#b18a37"], ["war", "وزارت جنگ", "مدیریت امور نظامی کشور", "🛡️", "#9c4949"], ["agriculture", "وزارت کشاورزی", "توسعه کشاورزی و تأمین غذا", "🌾", "#53864d"], ["energy", "وزارت انرژی", "مدیریت منابع و تولید انرژی", "⚡", "#3e8baf"], ["trade", "وزارت بازرگانی", "تجارت و مبادلات اقتصادی", "⚖️", "#aa783e"], ["housing", "وزارت مسکن و شهرسازی", "توسعه شهرها و مسکن", "🏙️", "#6575a6"], ["security", "وزارت امنیت", "امنیت و ثبات داخلی", "🔐", "#586f88"], ["labor", "وزارت کار", "اشتغال و نیروی کار", "⚙️", "#927148"]];
 function openRealmSection(key,c){
  const item=realmTiles.find(x=>x[0]===key);if(!item||!c)return;
- const rows={infra:[['قدرت سازه‌ها',fmt(c.building_power)],['منابع توسعه','طلا، نفت، گاز، اورانیوم و فولاد']],ministry:[],media:[['اخبار کشور','هنوز خبری ثبت نشده است']],ranking:[['قدرت کل کشور',fmt(totalCountryPower(c))],['رتبه جهانی','نیازمند اتصال به سرور']],market:[['طلا',fmt(c.gold)],['نفت',fmt(c.oil)],['گاز',fmt(c.gas)],['اورانیوم',fmt(c.uranium)],['فولاد',fmt(c.steel)]],territory:[['کشور',c.name_fa],['پایتخت',c.capital],['جمعیت',fmt(c.population)]]}[key];
+ const rows={science:[],bank:[['خزانه ملی',fmt(c.treasury)+' واحد'],['درآمد روزانه',fmt(c.daily_income)+' واحد']],infra:[['قدرت سازه‌ها',fmt(c.building_power)],['منابع توسعه','طلا، نفت، گاز، اورانیوم و فولاد']],ministry:[],media:[['اخبار کشور','هنوز خبری ثبت نشده است']],ranking:[['قدرت کل کشور',fmt(totalCountryPower(c))],['رتبه جهانی','نیازمند اتصال به سرور']],market:[['طلا',fmt(c.gold)],['نفت',fmt(c.oil)],['گاز',fmt(c.gas)],['اورانیوم',fmt(c.uranium)],['فولاد',fmt(c.steel)]],territory:[['کشور',c.name_fa],['پایتخت',c.capital],['جمعیت',fmt(c.population)]]}[key];
  $('office-dashboard').style.display='none';const detail=$('office-detail');detail.style.display='block';
- detail.innerHTML=`<div class="office-detail-head"><button type="button" class="office-back" data-office-back>← بازگشت به فرمانروایی</button><div class="realm-detail-banner realm-${key}"><img src="./assets/realm/${key}.webp?v=20" alt=""><div><small>${c.name_fa} · دفتر ریاست‌جمهوری</small><h2>${item[1]}</h2><p>${item[2]}؛ مدیریت و بررسی اطلاعات این بخش از کشور.</p></div></div></div>${key==='ministry'?`<div class="section-title">وزارتخانه‌ها</div><div class="ministry-grid">${ministryItems.map(([id,name,desc])=>`<button type="button" class="ministry-tile" data-ministry="${id}"><img src="./assets/ministries/${id}.svg" alt=""><b>${name}</b><small>${desc}</small></button>`).join('')}</div>`:''}<div class="office-detail-grid">${rows.map(([label,value])=>`<div class="metal office-detail-card"><small>${label}</small><strong>${value}</strong></div>`).join('')}</div><p class="office-demo-note">نمای اولیه فرانت‌اند؛ امکانات تعاملی این بخش هنوز به سرور متصل نشده‌اند.</p>`;
+ detail.innerHTML=`<div class="office-detail-head"><button type="button" class="office-back" data-office-back>← بازگشت به فرمانروایی</button><div class="realm-detail-banner realm-${key}"><img src="./assets/realm/${key}.${['science','bank'].includes(key)?'svg':'webp'}?v=23" alt=""><div><small>${c.name_fa} · دفتر ریاست‌جمهوری</small><h2>${item[1]}</h2><p>${item[2]}؛ مدیریت و بررسی اطلاعات این بخش از کشور.</p></div></div></div>${key==='science'?`<div class="section-title">بخش‌های علم و فناوری</div><div class="ministry-grid">${scienceItems.map(([id,name,desc])=>`<button type="button" class="ministry-tile" data-science="${id}"><img src="./assets/realm/${id}.svg" alt=""><b>${name}</b><small>${desc}</small></button>`).join('')}</div>`:''}${key==='ministry'?`<div class="section-title">وزارتخانه‌ها</div><div class="ministry-grid">${ministryItems.map(([id,name,desc])=>`<button type="button" class="ministry-tile" data-ministry="${id}"><img src="./assets/ministries/${id}.svg" alt=""><b>${name}</b><small>${desc}</small></button>`).join('')}</div>`:''}<div class="office-detail-grid">${rows.map(([label,value])=>`<div class="metal office-detail-card"><small>${label}</small><strong>${value}</strong></div>`).join('')}</div><p class="office-demo-note">نمای اولیه فرانت‌اند؛ امکانات تعاملی این بخش هنوز به سرور متصل نشده‌اند.</p>`;
  detail.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function makeLocalCountry(c){const bonus=tierOf(c.code)==='plus'?0.50:tierOf(c.code)==='premium'?0.25:0;const scale=n=>Math.round(n*(1+bonus));return {...c,treasury:2500000,military_power:75000,building_power:0,public_approval:70,population:25000000,manpower:scale(2500000),resource_bonus_pct:Math.round(bonus*100),manpower_bonus_pct:Math.round(bonus*100),daily_income:125000,gold:scale(12000),oil:scale(85000),gas:scale(64000),uranium:scale(1200),steel:scale(42000)};}
