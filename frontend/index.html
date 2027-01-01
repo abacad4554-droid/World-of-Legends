@@ -1588,10 +1588,30 @@ if(k==='daily'){let claimed=localStorage.getItem('wol-daily-checkin')===today();
 if(k==='worker'){b.innerHTML='<p>وضعیت کارگرها</p><div class="wol-qrow">در حال ساخت: ۰</div><div class="wol-qrow">در حال کار: ۰</div><div class="wol-qrow">کارگر بیکار: تعداد تعریف نشده</div><p class="wol-qnote">ساخت در نسخه فعلی فوری است و صف زمان‌دار کارگران هنوز فعال نیست.</p>';}
 panel.hidden=false;panel.querySelector('button').focus();}
 rail.addEventListener('click',e=>{const btn=e.target.closest('[data-wol-quick]');if(btn)open(btn.dataset.wolQuick)});panel.querySelector('button').onclick=()=>panel.hidden=true;panel.addEventListener('click',e=>{if(e.target===panel)panel.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true});
-function mount(){const dash=document.getElementById('office-dashboard');if(dash&&!dash.contains(rail))dash.prepend(rail);if(!document.querySelector('.page[data-page="2"].is-active'))panel.hidden=true;}
-new MutationObserver(mount).observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});mount();
+// Floating overlay: outside the scrolling pages, inside the game viewport.
+const main=host.querySelector('main');
+function mount(){
+ if(main && rail.parentElement!==main)main.append(rail);
+ const picker=host.classList.contains('office-picker-mode')||document.body.classList.contains('office-picker-mode');
+ const office=document.querySelector('.page[data-page="2"].is-active');
+ const dash=document.getElementById('office-dashboard');
+ const visible=!!host.querySelector('.page.is-active')&&!picker;
+ rail.hidden=!visible;
+ if(!visible)panel.hidden=true;
+}
+new MutationObserver(mount).observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});mount();
 })();
 </script>
 
+<style id="wol-floating-quick-v28">
+/* The rail overlays the scroll viewport and never occupies dashboard space. */
+main > .wol-quick{position:absolute!important;inset:0!important;z-index:5!important;display:flex;align-items:flex-start;justify-content:space-between;direction:ltr;padding:10px 8px!important;pointer-events:none;gap:0!important;overflow:hidden}
+main > .wol-quick[hidden]{display:none!important}
+main > .wol-quick .wol-quick-col{width:auto;pointer-events:none;gap:7px}
+main > .wol-quick .wol-qbtn{pointer-events:auto;width:58px;min-height:56px;border-radius:13px;font-size:9px;box-shadow:0 3px 8px #000a,inset 0 1px #ffffff66}
+main > .wol-quick .wol-qbtn svg{width:29px;height:29px}
+main > .wol-quick .wol-qbtn small{font-size:7px}
+@media(max-height:550px){main > .wol-quick .wol-qbtn{min-height:43px;width:48px;font-size:8px}main > .wol-quick .wol-qbtn svg{width:22px;height:22px}}
+</style>
 </body>
 </html>
