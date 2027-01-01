@@ -1579,7 +1579,8 @@ const icons={
  shop:'<path d="M11 26h42v27H11z"/><path d="M8 25 16 12h32l8 13z"/><path d="M8 25q5 10 10 0 5 10 10 0 5 10 10 0 5 10 10 0 5 10 8 0" fill="#ffe3a0"/><path d="M26 37h12v16H26z" fill="#644322"/><path d="M15 34h8v9h-8zm26 0h8v9h-8z" fill="#8de6ff"/><path d="m25 10 3-6 4 4 4-4 3 6z" fill="#ffdb70"/>',
  worker:'<path d="m13 50 34-34 4 4-34 34zM48 52 16 19l-4 4 32 33z" fill="#b88c53"/><path d="M38 11q12-2 19 9l-8-2-6 7-6-6 6-5zM9 12l9 1 7 8-6 6-9-8z"/><path d="M15 33a17 17 0 0 1 34 0v6H15zM11 39h42v6H11zM28 16h8v20h-8z"/>'};
 const colors={event:['#a95b25','#542419','#ffcb64'],daily:['#238d89','#104a58','#8af4df'],shop:['#8155b6','#38245c','#dfb3ff'],worker:['#b18436','#503c1d','#ffe294']};
-function icon(k){let c=colors[k][2];return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="qg-${k}" x2="0.7" y2="1"><stop stop-color="#fff4c5"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#956329"/></linearGradient></defs><g fill="url(#qg-${k})" stroke="#553b21" stroke-width="1.8" stroke-linejoin="round">${icons[k]}</g></svg>`}
+function icon(k){return `<img class="wol-quick-sticker" src="./assets/quick/${k}.svg" alt="" draggable="false">`}
+
 const labels={event:'رویدادها',daily:'ورود روزانه',shop:'فروشگاه',worker:'کارگرها'};
 const button=k=>`<button type="button" class="wol-qbtn" data-wol-quick="${k}" style="--q1:${colors[k][0]};--q2:${colors[k][1]}">${icon(k)}<span>${labels[k]}</span></button>`;
 const rail=document.createElement('div');rail.className='wol-quick';rail.innerHTML=`<div class="wol-quick-col">${button('worker')}${button('shop')}</div><div class="wol-quick-col">${button('event')}${button('daily')}</div>`;
@@ -1628,6 +1629,15 @@ main > .wol-quick .wol-qbtn small{font-size:7px}
 .profile-powerbar .wol-qbtn svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 2px 1px #000b)}
 .profile-powerbar .wol-qbtn span{font-size:8px;letter-spacing:-.4px}
 @media(max-width:350px){.profile-powerbar .wol-quick-col,.profile-powerbar .wol-qbtn{width:47px}.profile-powerbar .wol-qbtn svg{width:18px;height:18px}.profile-powerbar .wol-qbtn span{font-size:7px}}
+</style>
+<style id="wol-quick-v30">
+/* Floating side shortcuts: keep the centre power display unobstructed. */
+.profile-powerbar > .wol-quick{padding:0 7px!important;align-items:flex-start!important;overflow:visible!important}
+.profile-powerbar .wol-quick-col{width:62px!important;gap:5px!important}
+.profile-powerbar .wol-qbtn{width:62px!important;height:62px!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:0!important;border-radius:50%!important;padding:2px!important;border:2px solid #d9b36b!important;overflow:hidden;box-shadow:0 3px 7px #000b,inset 0 1px 3px #fff8!important}
+.profile-powerbar .wol-quick-sticker{width:43px!important;height:39px!important;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 2px 2px #0009);pointer-events:none}
+.profile-powerbar .wol-qbtn span{font-size:9px!important;line-height:12px!important;letter-spacing:0!important;color:#fff0c9;text-shadow:0 1px 3px #000;white-space:nowrap}
+@media(max-width:350px){.profile-powerbar .wol-quick-col,.profile-powerbar .wol-qbtn{width:53px!important}.profile-powerbar .wol-qbtn{height:53px!important}.profile-powerbar .wol-quick-sticker{width:35px!important;height:32px!important}.profile-powerbar .wol-qbtn span{font-size:8px!important}}
 </style>
 </body>
 </html>
