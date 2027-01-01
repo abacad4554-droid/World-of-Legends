@@ -1564,5 +1564,34 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text!importan
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea,select,[contenteditable="true"]'))e.preventDefault();});
 document.addEventListener('dragstart',function(e){if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault();});
 </script>
+<style id="wol-quick-v27">
+.wol-quick{display:flex;justify-content:space-between;align-items:flex-start;direction:ltr;padding:8px 3px 10px;gap:8px;position:relative;z-index:2}
+.wol-quick-col{display:flex;flex-direction:column;align-items:center;gap:8px;width:74px}
+.wol-qbtn{width:70px;min-height:66px;border:1px solid #b99351;border-radius:15px;background:radial-gradient(ellipse at 35% 0%,var(--q1),var(--q2) 75%);box-shadow:0 4px 10px #0009,inset 0 1px #ffffff66,0 0 9px #d6a94d33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff3d6;direction:rtl;padding:3px;font-size:10px;font-weight:bold;text-shadow:0 1px 3px #000}
+.wol-qbtn svg{width:39px;height:39px;filter:drop-shadow(0 3px 2px #000a)}.wol-qbtn small{font-size:8px;color:#ffe8ae}.wol-qbtn:active{transform:scale(.96)}
+.wol-qpanel{position:absolute;inset:0;z-index:25;background:#000b;display:grid;place-items:center;padding:18px;direction:rtl}.wol-qpanel[hidden]{display:none}.wol-qdialog{width:min(100%,400px);max-height:85%;overflow:auto;border:1px solid #c6a05e;border-radius:20px;background:linear-gradient(145deg,#283747,#111923 65%,#20262d);box-shadow:0 14px 45px #000c,inset 0 1px #ffe5aa55;padding:18px;color:#f8e9c9}.wol-qdialog h2{font-size:19px;margin:0 0 12px}.wol-qdialog p,.wol-qdialog li{font-size:13px;line-height:1.9}.wol-qclose{float:left;border:1px solid #a78a52;border-radius:9px;background:#17212b;padding:5px 12px}.wol-qaction{border:1px solid #c49a52;border-radius:10px;background:linear-gradient(#74552a,#392817);padding:10px 14px;color:#ffe6ae}.wol-qnote{color:#c6c4bc;font-size:11px}.wol-qrow{padding:9px;border-bottom:1px solid #ffffff20}
+</style>
+<script id="wol-quick-script-v27">
+(()=>{
+const icons={event:'<path d="M18 12h28v7c-4 0-4 8 0 8v8H18v-8c4 0 4-8 0-8z"/><path d="m32 16 3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1z" fill="#fff2a0"/>',daily:'<rect x="15" y="16" width="34" height="32" rx="5"/><path d="M15 25h34M23 12v9m18-9v9" stroke="#ffe5a1" stroke-width="4"/><path d="m24 35 6 6 12-12" fill="none" stroke="#fff3b4" stroke-width="5"/>',shop:'<path d="M16 26h32l-3 22H19z"/><path d="M24 27v-7a8 8 0 0 1 16 0v7" fill="none" stroke="#ffe7a2" stroke-width="4"/><path d="m32 30 3 5 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#ffeaa0"/>',worker:'<path d="M16 34a16 16 0 0 1 32 0v6H16z"/><path d="M12 39h40v7H12zM28 17h8v18h-8z"/><path d="M20 27l4-6m20 6-4-6" fill="none" stroke="#fff2b0" stroke-width="3"/>'};
+const colors={event:['#a95b25','#542419','#ffcb64'],daily:['#238d89','#104a58','#8af4df'],shop:['#8155b6','#38245c','#dfb3ff'],worker:['#b18436','#503c1d','#ffe294']};
+function icon(k){let c=colors[k][2];return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="qg-${k}" x2="0.7" y2="1"><stop stop-color="#fff4c5"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#956329"/></linearGradient></defs><g fill="url(#qg-${k})" stroke="#553b21" stroke-width="1.8" stroke-linejoin="round">${icons[k]}</g></svg>`}
+const labels={event:'رویدادها',daily:'ورود روزانه',shop:'فروشگاه',worker:'کارگرها'};
+const button=k=>`<button type="button" class="wol-qbtn" data-wol-quick="${k}" style="--q1:${colors[k][0]};--q2:${colors[k][1]}">${icon(k)}<span>${labels[k]}</span>${k==='worker'?'<small>وضعیت کار</small>':''}</button>`;
+const rail=document.createElement('div');rail.className='wol-quick';rail.innerHTML=`<div class="wol-quick-col">${button('worker')}</div><div class="wol-quick-col">${button('event')}${button('daily')}${button('shop')}</div>`;
+const host=document.getElementById('app');const panel=document.createElement('div');panel.className='wol-qpanel';panel.hidden=true;panel.innerHTML='<section class="wol-qdialog" role="dialog" aria-modal="true" aria-labelledby="wol-qtitle"><button type="button" class="wol-qclose">بستن ×</button><h2 id="wol-qtitle"></h2><div id="wol-qbody"></div></section>';host.append(panel);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function open(k){document.getElementById('wol-qtitle').textContent=labels[k];const b=document.getElementById('wol-qbody');
+if(k==='event')b.innerHTML='<p>در حال حاضر رویداد فعالی ثبت نشده است.</p><p class="wol-qnote">رویدادهای جدید پس از اتصال به سرور در اینجا نمایش داده می‌شوند.</p>';
+if(k==='shop')b.innerHTML='<p>فروشگاه بازی</p><p class="wol-qnote">هنوز کالایی برای فروش تعریف نشده است.</p>';
+if(k==='daily'){let claimed=localStorage.getItem('wol-daily-checkin')===today();b.innerHTML=`<p>ورود روزانه</p><button class="wol-qaction" id="wol-checkin" ${claimed?'disabled':''}>${claimed?'ورود امروز ثبت شده':'ثبت ورود امروز'}</button><p class="wol-qnote">ثبت ورود روی همین دستگاه؛ پاداش هنوز تعریف نشده است.</p>`;b.querySelector('button').onclick=()=>{localStorage.setItem('wol-daily-checkin',today());open('daily')};}
+if(k==='worker'){b.innerHTML='<p>وضعیت کارگرها</p><div class="wol-qrow">در حال ساخت: ۰</div><div class="wol-qrow">در حال کار: ۰</div><div class="wol-qrow">کارگر بیکار: تعداد تعریف نشده</div><p class="wol-qnote">ساخت در نسخه فعلی فوری است و صف زمان‌دار کارگران هنوز فعال نیست.</p>';}
+panel.hidden=false;panel.querySelector('button').focus();}
+rail.addEventListener('click',e=>{const btn=e.target.closest('[data-wol-quick]');if(btn)open(btn.dataset.wolQuick)});panel.querySelector('button').onclick=()=>panel.hidden=true;panel.addEventListener('click',e=>{if(e.target===panel)panel.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true});
+function mount(){const dash=document.getElementById('office-dashboard');if(dash&&!dash.contains(rail))dash.prepend(rail);if(!document.querySelector('.page[data-page="2"].is-active'))panel.hidden=true;}
+new MutationObserver(mount).observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});mount();
+})();
+</script>
+
 </body>
 </html>
